@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#84232a">
-<title>Quiz PSC – Niveau approfondi</title>
+<title>Quiz Premiers Secours Citoyen</title>
 <style>
 :root{--red:#84232a;--ink:#20242a;--muted:#606975;--line:#d8dde3;--bg:#f3f5f7;--green:#176b3a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -23,15 +23,13 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:12px}
 @media(max-width:480px){.wrap{padding:11px}.card{padding:16px}.actions button{width:100%}}
 </style></head>
-<body><div class="wrap"><header><div class="tag">PSC · Niveau approfondi</div><h1>Raisonner face à une situation de secours</h1>
-<p class="muted">20 situations · réponses volontairement proches · correction argumentée</p></header>
+<body><div class="wrap"><header><div class="tag">Premiers Secours Citoyen</div><h1>Raisonner face à une situation de secours</h1>
 <main id="app" class="card">
-<p>Ce questionnaire vise à vérifier votre compréhension des conduites à tenir après la formation PSC. Les trois propositions sont volontairement crédibles : choisissez celle qui correspond le mieux aux priorités et aux conditions de la situation.</p>
+<p>Ce questionnaire vise à vérifier votre compréhension des conduites à tenir après la formation PSC.</p>
 <p><strong>Conseil :</strong> lisez toute la situation avant de répondre. Certaines questions portent sur un changement d'état ou sur un détail qui modifie la conduite à tenir.</p>
 <p class="muted">Un bilan individuel téléchargeable sera proposé à la fin. Ce questionnaire ne remplace pas l'évaluation des gestes pratiques.</p>
 <label for="participant"><strong>Prénom ou identifiant (facultatif)</strong></label><input id="participant" type="text" maxlength="50" placeholder="Laisser vide si souhaité">
 <div class="actions"><button onclick="startQuiz()">Commencer</button></div></main>
-<footer>Support pédagogique – faire valider les formulations et conduites à tenir selon le référentiel PSC en vigueur.</footer></div>
 <script>
 const questions = [
 {theme:"Protéger",q:"Vous arrivez sur un accident de circulation. Une victime est au sol sur le bas-côté, mais un véhicule accidenté empiète sur la chaussée et la circulation reste dense. Vous ne voyez ni flamme ni fumée. Quelle décision est la plus adaptée ?",choices:[
