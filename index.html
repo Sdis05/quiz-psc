@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#84232a">
+<title>Quiz PSC – Niveau approfondi</title>
+<style>
+:root{--red:#84232a;--ink:#20242a;--muted:#606975;--line:#d8dde3;--bg:#f3f5f7;--green:#176b3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{max-width:780px;margin:auto;padding:15px}header{padding:8px 2px}h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.2;margin:5px 0}
+h2{font-size:1.2rem;line-height:1.4;margin:16px 0}p{margin:8px 0}.card{background:white;border:1px solid #e6e9ed;border-radius:16px;padding:20px;margin:12px 0;box-shadow:0 3px 14px #1822300b}
+.muted,.meta,.small{color:var(--muted);font-size:.9rem}.tag{display:inline-block;font-size:.78rem;font-weight:700;color:#762128;background:#f8e9ea;border-radius:20px;padding:4px 9px}
+button{border:0;border-radius:11px;padding:13px 17px;font-size:1rem;font-weight:650;cursor:pointer;background:var(--red);color:white}
+button.secondary{background:#e9edf1;color:var(--ink)}button:disabled{opacity:.55;cursor:not-allowed}
+.choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);margin:9px 0;padding:13px;border-radius:12px;font-weight:500;line-height:1.45}
+.choice.selected{border-color:var(--red);background:#fff7f7}.choice.correct{border-color:var(--green);background:#eff8f2}.choice.wrong{border-color:var(--red);background:#fff0f0}
+.dot{flex:0 0 25px;width:25px;height:25px;border:1.5px solid #9aa2ab;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.progress{height:8px;background:#e4e7eb;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--red)}
+.feedback{border-left:5px solid var(--red);background:#f7f8fa;border-radius:8px;padding:14px;margin-top:16px}.feedback.good{border-color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.themegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:14px 0}
+.theme{border:1px solid var(--line);border-radius:10px;padding:10px}.theme strong{display:block}.hidden{display:none!important}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:12px}
+@media(max-width:480px){.wrap{padding:11px}.card{padding:16px}.actions button{width:100%}}
+</style></head>
+<body><div class="wrap"><header><div class="tag">PSC · Niveau approfondi</div><h1>Raisonner face à une situation de secours</h1>
+<p class="muted">20 situations · réponses volontairement proches · correction argumentée</p></header>
+<main id="app" class="card">
+<p>Ce questionnaire vise à vérifier votre compréhension des conduites à tenir après la formation PSC. Les trois propositions sont volontairement crédibles : choisissez celle qui correspond le mieux aux priorités et aux conditions de la situation.</p>
+<p><strong>Conseil :</strong> lisez toute la situation avant de répondre. Certaines questions portent sur un changement d'état ou sur un détail qui modifie la conduite à tenir.</p>
+<p class="muted">Un bilan individuel téléchargeable sera proposé à la fin. Ce questionnaire ne remplace pas l'évaluation des gestes pratiques.</p>
+<label for="participant"><strong>Prénom ou identifiant (facultatif)</strong></label><input id="participant" type="text" maxlength="50" placeholder="Laisser vide si souhaité">
+<div class="actions"><button onclick="startQuiz()">Commencer</button></div></main>
+<footer>Support pédagogique – faire valider les formulations et conduites à tenir selon le référentiel PSC en vigueur.</footer></div>
+<script>
+const questions = [
+{theme:"Protéger",q:"Vous arrivez sur un accident de circulation. Une victime est au sol sur le bas-côté, mais un véhicule accidenté empiète sur la chaussée et la circulation reste dense. Vous ne voyez ni flamme ni fumée. Quelle décision est la plus adaptée ?",choices:[
+"Approcher par le côté le plus éloigné de la circulation pour évaluer la victime, puis demander à un témoin de sécuriser la zone.",
+"Ne pas vous exposer : apprécier les dangers persistants, faire alerter et rechercher une protection de la zone sans vous placer dans le flux de circulation.",
+"Demander à un témoin de rester auprès de la victime pendant que vous vous placez sur la chaussée pour ralentir les véhicules."
+],correct:1,why:"L'absence de flamme ou de fumée ne signifie pas que la zone est sûre. Le danger de circulation persiste. La protection doit être organisée sans exposer le secouriste ou les témoins. N'approchez pas tant que le risque n'est pas maîtrisé."},
+{theme:"Protéger",q:"Un témoin vous indique qu'une victime est à quelques mètres, dans un local où flotte une forte odeur de gaz. La victime semble consciente. Quelle est la meilleure conduite ?",choices:[
+"Entrer rapidement en retenant votre respiration pour sortir la victime, puis alerter.",
+"Demander à un témoin d'ouvrir les fenêtres pendant que vous préparez l'extraction.",
+"Ne pas pénétrer dans le local, éloigner les personnes, empêcher l'accès et alerter les services compétents."
+],correct:2,why:"Une atmosphère suspecte peut être dangereuse même sans signe visible. N'entrez pas et ne provoquez aucune action susceptible de créer une ignition. Éloignez les personnes, empêchez l'accès et alertez."},
+{theme:"Alerter",q:"Vous appelez les secours. Vous connaissez le nom de la rue, mais pas le numéro exact. Un témoin connaît le quartier et propose de chercher l'adresse pendant que vous décrivez les blessures. Que privilégiez-vous ?",choices:[
+"Donner immédiatement les éléments de localisation disponibles et les repères d'accès, puis compléter les informations ; demander au témoin de préciser l'adresse si cela ne retarde pas l'appel.",
+"Décrire d'abord les blessures afin que l'opérateur choisisse les moyens, puis chercher l'adresse exacte.",
+"Attendre que le témoin confirme le numéro exact avant de commencer l'alerte, pour éviter une erreur de localisation."
+],correct:0,why:"Il ne faut pas retarder l'alerte en attendant une adresse parfaite. Transmettez immédiatement le lieu le plus précis disponible, les repères et les accès, puis complétez. La localisation est indispensable à l'engagement des secours."},
+{theme:"Alerter",q:"L'opérateur vous demande si la victime respire normalement. Vous observez des mouvements respiratoires difficiles à interpréter et vous n'êtes pas sûr de votre réponse. Que faites-vous ?",choices:[
+"Répondre qu'elle respire puisque vous voyez son thorax bouger, puis attendre les consignes.",
+"Décrire précisément ce que vous observez, dire que vous avez un doute et suivre les indications de l'opérateur sans retarder les gestes nécessaires.",
+"Demander à un témoin de décider si la respiration lui paraît normale, puis donner une réponse unique à l'opérateur."
+],correct:1,why:"Ne transformez pas une observation incertaine en certitude. Décrivez les faits et exprimez le doute. Une respiration anormale ne doit pas être assimilée à une respiration normale ; les consignes de l'opérateur guident la suite."},
+{theme:"Saignement",q:"Vous comprimez une plaie qui saigne abondamment. La victime vous dit que la douleur est devenue très forte et vous demande de relâcher quelques secondes. Le saignement semble moins important. Quelle conduite est la plus adaptée ?",choices:[
+"Relâcher brièvement pour vérifier si le saignement a cessé, puis reprendre si nécessaire.",
+"Maintenir l'action hémostatique efficace, rassurer la victime et organiser l'alerte et la surveillance.",
+"Remplacer immédiatement la compression par un pansement posé sans interrompre l'évaluation."
+],correct:1,why:"Une interruption de la compression peut relancer le saignement. Il faut maintenir une action hémostatique efficace selon la technique enseignée, rassurer et faire alerter. Toute adaptation dépend de la situation et des gestes prévus au référentiel."},
+{theme:"Saignement",q:"Une victime présente une plaie profonde avec un objet planté. Le sang s'écoule autour de l'objet. Vous disposez de compresses et d'un pansement. Quelle proposition est la plus juste ?",choices:[
+"Retirer l'objet seulement s'il semble superficiel, puis comprimer la plaie avec les compresses.",
+"Maintenir l'objet en place et exercer une pression ferme sur les compresses disposées directement sur lui.",
+"Ne pas retirer l'objet ; protéger et stabiliser autour sans exercer de pression sur celui-ci, puis faire alerter."
+],correct:2,why:"Un objet implanté ne doit pas être retiré. Une pression directe sur l'objet peut aggraver les lésions. Il faut protéger et stabiliser autour, sans le mobiliser, et faire assurer une prise en charge urgente."},
+{theme:"Saignement",q:"Après une prise en charge initiale d'une hémorragie, la victime est pâle, a froid et devient moins attentive. Le saignement paraît pourtant contrôlé. Quelle interprétation guide votre conduite ?",choices:[
+"Le contrôle visuel du saignement suffit à conclure que la situation est stabilisée ; poursuivez simplement le pansement.",
+"Ces signes peuvent traduire une dégradation malgré le contrôle apparent du saignement ; maintenez la surveillance et transmettez immédiatement l'évolution aux secours.",
+"Il s'agit probablement d'une réaction émotionnelle ; faites-la parler pour vérifier qu'elle reste bien consciente."
+],correct:1,why:"L'état général compte autant que l'aspect de la plaie. Pâleur, sensation de froid et altération de la vigilance sont des signes d'alerte possibles. Le contrôle apparent du saignement n'exclut pas une aggravation."},
+{theme:"Étouffement",q:"Pendant un repas, un adulte porte les mains à sa gorge. Il tousse, mais sa toux devient progressivement faible ; il ne parvient plus à répondre à vos questions. Quelle conduite correspond le mieux à cette évolution ?",choices:[
+"Considérer que la toux n'est plus efficace et appliquer sans délai les gestes de désobstruction prévus, en faisant alerter.",
+"Continuer à l'encourager à tousser tant qu'un son sort encore de sa bouche.",
+"Installer la personne assise et lui laisser quelques instants pour reprendre son souffle avant d'intervenir."
+],correct:0,why:"La qualité de la toux et la capacité à parler sont des éléments déterminants. Une toux qui devient inefficace et l'impossibilité de répondre évoquent une obstruction grave. Il faut agir selon les gestes appris et réévaluer."},
+{theme:"Étouffement",q:"Vous réalisez les gestes de désobstruction sur un adulte conscient présentant une obstruction grave. Après une série de gestes, il émet un son et reprend une inspiration, mais reste très gêné. Quelle est la meilleure suite ?",choices:[
+"Arrêter les gestes, vérifier si l'obstruction est levée et si la respiration redevient efficace ; poursuivre la conduite adaptée si les signes de gravité persistent.",
+"Arrêter définitivement les gestes dès qu'un son est émis et laisser la personne reprendre seule son repas.",
+"Faire boire quelques gorgées pour vérifier que le passage est redevenu libre."
+],correct:0,why:"L'apparition d'un son ne suffit pas à elle seule à confirmer la levée de l'obstruction. Il faut réévaluer l'efficacité de la respiration et adapter les gestes à l'état réel. Ne donnez pas à boire."},
+{theme:"Perte de connaissance",q:"Une personne ne répond pas. Vous ouvrez les voies aériennes et observez sa respiration pendant le temps prévu. Vous voyez quelques mouvements respiratoires espacés et bruyants. Quelle conclusion est la plus prudente ?",choices:[
+"Il existe des mouvements, donc la respiration est présente ; la PLS est indiquée.",
+"Il faut considérer ces mouvements comme potentiellement anormaux et appliquer la conduite prévue devant une absence de respiration normale.",
+"Il faut prolonger l'observation au-delà du temps prévu pour obtenir une certitude avant d'agir."
+],correct:1,why:"Des mouvements rares, bruyants ou irréguliers ne constituent pas nécessairement une respiration normale. Il ne faut pas prolonger indéfiniment l'évaluation : en cas d'absence de respiration normale, appliquez la conduite à tenir devant un arrêt cardiaque."},
+{theme:"Perte de connaissance",q:"Une victime inconsciente respire normalement. Vous la placez en PLS et alertez. Quelques instants plus tard, elle bouge et semble vouloir se retourner. Quelle conduite est la plus adaptée ?",choices:[
+"La laisser dans la position où elle se trouve sans intervenir, même si sa respiration devient difficile à surveiller.",
+"Réévaluer sa respiration et maintenir une position permettant de préserver les voies aériennes, en évitant les mobilisations inutiles et en suivant les consignes reçues.",
+"La remettre systématiquement sur le dos dès qu'elle bouge, pour faciliter la surveillance."
+],correct:1,why:"La surveillance de la respiration reste prioritaire. La position doit permettre de maintenir les voies aériennes libres et d'observer la victime. Il ne faut ni appliquer une règle mécanique sans réévaluation, ni multiplier les mobilisations."},
+{theme:"Perte de connaissance",q:"Vous surveillez une victime en PLS. Elle vomit. Après avoir assuré la protection des voies aériennes selon les gestes appris, vous constatez que sa respiration est devenue irrégulière et douteuse. Quelle est la priorité ?",choices:[
+"Terminer le nettoyage autour de la bouche avant de réévaluer la respiration.",
+"Réévaluer immédiatement la respiration et, si elle n'est plus normale, engager la conduite à tenir correspondante et actualiser l'alerte.",
+"La maintenir en PLS et attendre l'arrivée des secours puisque la victime respirait initialement."
+],correct:1,why:"Une situation initialement stable peut évoluer. Après tout événement susceptible de modifier la respiration, réévaluez sans délai. Une respiration qui n'est plus normale impose de changer de conduite et de le signaler."},
+{theme:"Arrêt cardiaque",q:"Une victime est inconsciente. Vous observez une respiration irrégulière, avec quelques gasps espacés. Un témoin affirme qu'elle respire encore. Que faites-vous ?",choices:[
+"Vous retenez l'absence de respiration normale et débutez la conduite à tenir devant un arrêt cardiaque, sans vous laisser rassurer par les gasps.",
+"Vous placez la victime en PLS puisque le témoin a identifié une respiration.",
+"Vous attendez une minute pour voir si les gasps deviennent réguliers avant de décider."
+],correct:0,why:"Les gasps ou mouvements respiratoires agonaux ne sont pas une respiration normale. Chez une personne inconsciente, ils doivent conduire à appliquer sans délai la conduite à tenir devant un arrêt cardiaque."},
+{theme:"Arrêt cardiaque",q:"Vous commencez la réanimation. Un deuxième témoin arrive avec un téléphone, tandis qu'un troisième peut aller chercher le DAE. Quelle organisation est la plus pertinente ?",choices:[
+"Le deuxième témoin prend en charge l'alerte et suit les instructions de l'opérateur ; le troisième apporte le DAE, pendant que vous limitez les interruptions de la réanimation.",
+"Vous arrêtez la réanimation pour appeler vous-même, puis vous reprenez lorsque l'appel est terminé ; le troisième attend vos consignes.",
+"Le deuxième témoin surveille la victime sans appeler ; le troisième cherche le DAE après avoir vérifié que la réanimation est efficace."
+],correct:0,why:"La répartition simultanée des tâches fait gagner du temps : alerte, recherche du DAE et réanimation. Les interruptions doivent être limitées. Les consignes de l'opérateur et du DAE sont suivies."},
+{theme:"Défibrillateur",q:"Le DAE est en cours d'analyse. Un témoin maintient une main sur l'épaule de la victime pour la rassurer. Que devez-vous faire ?",choices:[
+"Le laisser faire tant qu'il ne touche pas les électrodes.",
+"Faire cesser tout contact avec la victime et vérifier que personne ne la touche pendant l'analyse et la délivrance éventuelle du choc.",
+"Demander au témoin de maintenir la tête pour éviter un mouvement pendant l'analyse."
+],correct:1,why:"Pendant l'analyse et la délivrance éventuelle du choc, personne ne doit toucher la victime. Il faut annoncer clairement la consigne et vérifier visuellement que le contact a cessé."},
+{theme:"Défibrillateur",q:"Après un choc délivré par le DAE, l'appareil indique de reprendre immédiatement la réanimation. La victime fait un mouvement. Quelle conduite adoptez-vous ?",choices:[
+"Interrompre la réanimation pour vérifier longuement si la victime reprend conscience.",
+"Suivre la consigne du DAE et reprendre immédiatement la réanimation ; réévaluer lorsque l'appareil le demande ou si la situation l'impose.",
+"Retirer les électrodes pour éviter un nouveau choc involontaire."
+],correct:1,why:"Après un choc, il faut suivre les instructions du DAE et reprendre immédiatement la réanimation lorsqu'il le demande. Un mouvement isolé ne suffit pas à conclure à une reprise d'une respiration normale."},
+{theme:"Malaise",q:"Une personne présente une douleur thoracique depuis quelques minutes. Elle dit que la douleur a presque disparu et souhaite rentrer seule. Elle est consciente et parle normalement. Quelle décision est la plus adaptée ?",choices:[
+"Respecter son souhait puisqu'elle est consciente et que la douleur diminue, en lui conseillant de consulter si cela recommence.",
+"Maintenir la personne au repos, alerter les secours et leur transmettre les symptômes, leur durée et leur évolution, même si l'intensité diminue.",
+"Lui proposer de marcher quelques pas pour vérifier si la douleur est réellement passée avant de décider d'appeler."
+],correct:1,why:"La diminution ou la disparition temporaire d'une douleur thoracique n'écarte pas une urgence. La personne doit rester au repos, être surveillée et faire l'objet d'une alerte adaptée. Ne testez pas sa tolérance à l'effort."},
+{theme:"Malaise",q:"Une personne diabétique dit se sentir faible et présente des sueurs. Elle est consciente, répond correctement et vous indique qu'elle pense faire une hypoglycémie. Quelle attitude est la plus juste ?",choices:[
+"Retenir d'emblée l'hypoglycémie comme diagnostic et lui donner systématiquement du sucre, sans autre vérification.",
+"Prendre au sérieux ses signes et ses informations, suivre la conduite enseignée pour une personne consciente capable d'avaler, et alerter selon les critères de gravité ou de doute.",
+"Lui demander de marcher et de boire de l'eau, puis réévaluer dans quelques minutes avant toute autre action."
+],correct:1,why:"Les informations données par la victime sont utiles, mais le secouriste ne pose pas de diagnostic. La conduite dépend notamment de la conscience, de la capacité à avaler et des consignes du référentiel. En cas de doute ou de gravité, alertez."},
+{theme:"Brûlure",q:"Une brûlure thermique vient de se produire. La victime porte une bague sur la main brûlée ; la zone commence à gonfler. Quelle action est la plus adaptée pendant la prise en charge ?",choices:[
+"Refroidir selon les consignes apprises et retirer rapidement les bijoux non adhérents avant que l'œdème ne gêne leur retrait, sans arracher ce qui adhère à la peau.",
+"Attendre la fin du refroidissement pour décider si la bague doit être retirée, afin de ne pas interrompre le geste principal.",
+"Retirer la bague en tirant fermement même si elle résiste, puis appliquer une crème apaisante."
+],correct:0,why:"Les bijoux peuvent devenir difficiles à retirer lorsque l'œdème apparaît. Il faut les enlever s'ils sont facilement mobilisables, sans forcer ni arracher un élément adhérent. Le refroidissement et l'évaluation de la gravité restent essentiels."},
+{theme:"Traumatisme",q:"Après une chute, une victime se plaint du cou. Elle est consciente, respire normalement et vous dit qu'elle ne ressent plus de douleur lorsqu'elle garde la tête immobile. Elle veut se relever. Quelle conduite est la plus adaptée ?",choices:[
+"Accepter le relevage avec l'aide d'un témoin, puisque la douleur disparaît au repos.",
+"Éviter de mobiliser la victime, lui demander de garder la position adoptée, alerter et surveiller jusqu'à la prise en charge.",
+"Lui faire tourner lentement la tête de chaque côté pour vérifier si la douleur est toujours présente."
+],correct:1,why:"La disparition de la douleur lorsque la victime ne bouge pas n'exclut pas une lésion. Évitez les tests de mobilité et les mobilisations inutiles. Rassurez, alertez et surveillez."}
+];
+let index=0,answers=[],participant="",selected=null;
+const app=document.getElementById("app");
+function startQuiz(){participant=(document.getElementById("participant")?.value||"").trim();index=0;answers=[];selected=null;render()}
+function render(){const q=questions[index];app.innerHTML=`<div class="meta">Question ${index+1} sur ${questions.length} · ${q.theme}</div><div class="progress"><span style="display:block;width:${index/questions.length*100}%"></span></div><h2>${q.q}</h2><div id="choices">${q.choices.map((c,n)=>`<button class="choice" onclick="selectAnswer(${n})"><span class="dot">${String.fromCharCode(65+n)}</span><span>${c}</span></button>`).join("")}</div><div id="feedback" class="hidden"></div><div class="actions"><button id="validate" disabled onclick="validateAnswer()">Valider ma réponse</button></div>`}
+function selectAnswer(n){selected=n;document.querySelectorAll(".choice").forEach((b,k)=>b.classList.toggle("selected",k===n));document.getElementById("validate").disabled=false}
+function validateAnswer(){if(selected===null)return;const q=questions[index],ok=selected===q.correct;answers.push({theme:q.theme,question:q.q,selected,correct:q.correct,ok,explanation:q.why,choices:q.choices});document.querySelectorAll(".choice").forEach((b,k)=>{b.disabled=true;if(k===q.correct)b.classList.add("correct");if(k===selected&&!ok)b.classList.add("wrong")});const f=document.getElementById("feedback");f.className="feedback"+(ok?" good":"");f.innerHTML=`<strong>${ok?"Bonne réponse.":"Réponse à revoir."}</strong><p>${q.why}</p><p class="small">Réponse attendue : ${String.fromCharCode(65+q.correct)}.</p>`;const btn=document.getElementById("validate");btn.textContent=index===questions.length-1?"Voir mon bilan":"Question suivante";btn.onclick=nextQuestion}
+function nextQuestion(){if(answers.length<questions.length){index++;selected=null;render()}else showResult()}
+function showResult(){const score=answers.filter(a=>a.ok).length,pct=Math.round(score/questions.length*100),themes=[...new Set(questions.map(q=>q.theme))],stats=themes.map(t=>{const r=answers.filter(a=>a.theme===t);return{theme:t,good:r.filter(a=>a.ok).length,total:r.length}}),missed=answers.filter(a=>!a.ok);let msg=pct>=85?"Bonne maîtrise des situations proposées. Les gestes pratiques restent à évaluer séparément.":pct>=65?"Plusieurs notions sont comprises ; les erreurs indiquent des points précis à consolider.":"Plusieurs conduites à tenir méritent une reprise accompagnée par le formateur.";app.innerHTML=`<div class="tag">Questionnaire terminé</div><h2>Bilan individuel</h2><div style="text-align:center;font-size:2rem;font-weight:800">${score} / ${questions.length}</div><p style="text-align:center"><strong>${pct} % de bonnes réponses</strong></p><p>${msg}</p><h2>Résultats par thème</h2><div class="themegrid">${stats.map(s=>`<div class="theme"><strong>${s.theme}</strong>${s.good}/${s.total}</div>`).join("")}</div><h2>Questions à revoir</h2>${missed.length?`<ol>${missed.map(a=>`<li style="margin:10px 0"><strong>${a.theme} :</strong> ${a.question}<br><span class="small">Choix : ${String.fromCharCode(65+a.selected)} · Attendu : ${String.fromCharCode(65+a.correct)}</span></li>`).join("")}</ol>`:"<p>Aucune erreur enregistrée. Le formateur peut néanmoins échanger sur les situations qui ont suscité une hésitation.</p>"}<div class="actions"><button onclick="downloadReport()">Télécharger le bilan (.txt)</button><button class="secondary" onclick="location.reload()">Recommencer</button></div><p class="small">Le bilan détaille toutes les réponses et ajoute une explication pour chaque erreur.</p>`}
+function downloadReport(){const score=answers.filter(a=>a.ok).length,pct=Math.round(score/questions.length*100),stats=[...new Set(questions.map(q=>q.theme))].map(t=>{const r=answers.filter(a=>a.theme===t);return`${t} : ${r.filter(a=>a.ok).length}/${r.length}`}),lines=["BILAN INDIVIDUEL – QUIZ PSC NIVEAU APPROFONDI","==============================================",`Participant : ${participant||"Non renseigné"}`,`Date : ${new Date().toLocaleString("fr-FR")}`,`Résultat : ${score}/${questions.length} (${pct} %)`,"","RÉSULTATS PAR THÈME",...stats,"","DÉTAIL DES RÉPONSES"];answers.forEach((a,i)=>{lines.push("",`${i+1}. [${a.theme}] ${a.question}`,`Choix du participant : ${String.fromCharCode(65+a.selected)} – ${a.choices[a.selected]}`,`Réponse attendue : ${String.fromCharCode(65+a.correct)} – ${a.choices[a.correct]}`,`Résultat : ${a.ok?"Correct":"À retravailler"}`);if(!a.ok)lines.push(`Explication : ${a.explanation}`)});lines.push("","Ce questionnaire évalue des connaissances déclaratives et ne remplace pas l'évaluation des gestes pratiques. Vérifier les conduites à tenir avec le référentiel PSC en vigueur.");const blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`Bilan_PSC_approfondi_${new Date().toISOString().slice(0,10)}.txt`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+</script></body></html>
